@@ -1,0 +1,16 @@
+# ─────────────────────────────────────────────
+# Pipeline configuration
+# All runs MUST reference this file to be
+# reproducible.  Change seed or window here,
+# not in code.
+# ─────────────────────────────────────────────
+
+# Reproducibility
+seed: 42
+
+# Column names in the input CSV
+close_column: close          # column used for rolling-mean and signal
+signal_column: signal        # name of the generated binary signal column
+
+# Feature engineering
+rolling_window: 20           # look-back window for rolling mean (bars)

@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  pipeline:
+    build: .
+    volumes:
+      # Mount the directory containing data.csv as /data (read-only)
+      - ./:/data:ro
+      # Mount an output directory for metrics.json and run.log
+      - ./out:/out
+    # Override the default CMD to allow custom paths via env vars if needed
+    command: >
+      python run.py
+        --input    /data/data.csv
+        --config   /app/config.yaml
+        --output   /out/metrics.json
+        --log-file /out/run.log
